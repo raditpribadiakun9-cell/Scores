@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎯 Tebak Angka Keren</title>
+  <style>
+    /* Latar belakang animasi gradasi */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ff6b6b, #f8e473, #42e695, #3bb2b8);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Container utama */
+    .container {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      width: 90%;
+      max-width: 400px;
+      animation: popIn 0.8s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 100px;
+      text-align: center;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      margin-top: 10px;
+    }
+
+    button {
+      background: linear-gradient(45deg, #00e0ff, #00ff88);
+      border: none;
+      padding: 10px 25px;
+      border-radius: 12px;
+      color: #000;
+      font-weight: bold;
+      margin: 10px 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(45deg, #00ff88, #00e0ff);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      min-height: 25px;
+    }
+
+    #attempts {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Tebak Angka</h1>
+    <p>Saya sudah memilih angka antara <b>1</b> dan <b>100</b>.<br>Coba tebak!</p>
+
+    <input type="number" id="guess" placeholder="1–100" />
+    <br>
+    <button onclick="checkGuess()">Tebak</button>
+    <button onclick="resetGame()">🔁 Main Lagi</button>
+
+    <p id="result"></p>
+    <p id="attempts"></p>
+  </div>
+
+  <script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+      const guess = Number(document.getElementById('guess').value);
+      const result = document.getElementById('result');
+      const attemptDisplay = document.getElementById('attempts');
+      attempts++;
+
+      if (!guess || guess < 1 || guess > 100) {
+        result.textContent = "⚠️ Masukkan angka antara 1–100!";
+        result.style.color = "#fff";
+        return;
+      }
+
+      if (guess === randomNumber) {
+        result.textContent = `🎉 Benar! Angkanya ${randomNumber}.`;
+        result.style.color = "#00ff88";
+        attemptDisplay.textContent = `Kamu berhasil dalam ${attempts} percobaan 🎯`;
+      } else if (guess < randomNumber) {
+        result.textContent = "📉 Terlalu kecil!";
+        result.style.color = "#ffd700";
+      } else {
+        result.textContent = "📈 Terlalu besar!";
+        result.style.color = "#ff6666";
+      }
+    }
+
+    function resetGame() {
+      randomNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      document.getElementById('guess').value = '';
+      document.getElementById('result').textContent = '';
+      document.getElementById('attempts').textContent = '';
+    }
+  </script>
+</body>
+</html>
